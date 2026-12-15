@@ -1,4 +1,4 @@
-# Nouh plugins · إضافات نوح
+# Nouh MCP · ربط نوح بالذكاء الاصطناعي
 
 Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, purchase order, expense) that **you approve inside Nouh**. Nothing is created until you approve.
 
@@ -11,12 +11,12 @@ Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. A
 ## Install
 
 ### Claude (app and web) — Cowork, Chat
-Customize → Plugins → Add marketplace → `meshsuh/nouh-plugins` → install **nouh** → Connect.
+Customize → Plugins → Add marketplace → `nouherp/nouh-mcp` → install **nouh** → Connect.
 
 ### Claude Code
 ```bash
-claude plugin marketplace add meshsuh/nouh-plugins
-claude plugin install nouh@nouh
+claude plugin marketplace add nouherp/nouh-mcp
+claude plugin install nouh@nouh-mcp
 ```
 Then run `/mcp`, choose `nouh`, and authenticate.
 
@@ -34,7 +34,7 @@ Local plugin: copy this repo's `plugin.json`, `mcp.json`, `skills/`, `assets/` i
 
 ### Gemini CLI
 ```bash
-gemini extensions install https://github.com/meshsuh/nouh-plugins
+gemini extensions install https://github.com/nouherp/nouh-mcp
 ```
 
 ## Skills
@@ -52,5 +52,7 @@ gemini extensions install https://github.com/meshsuh/nouh-plugins
 ## Status
 
 Each platform listed above is being verified with a real connection; until a platform is marked verified here, treat it as experimental.
+
+Each Nouh plugin lives in its own repository under https://github.com/nouherp. This one is the MCP connector.
 
 Licensed under MIT.
