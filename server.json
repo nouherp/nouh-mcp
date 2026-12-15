@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.nouh/erp",
+  "title": "Nouh",
+  "description": "Sales, inventory, purchasing and accounting from your Nouh account.",
+  "version": "1.0.0",
+  "websiteUrl": "https://nouh.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.nouh.ai/mcp"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "nouh": { "type": "http", "url": "https://api.nouh.ai/mcp" }
+  }
+}

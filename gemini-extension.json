@@ -1,0 +1,11 @@
+{
+  "name": "nouh",
+  "version": "1.0.0",
+  "description": "Ask Nouh about sales, stock and accounting, and propose drafts you approve inside Nouh.",
+  "mcpServers": {
+    "nouh": {
+      "httpUrl": "https://api.nouh.ai/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

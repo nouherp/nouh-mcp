@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nouh",
+  "version": "1.0.0",
+  "description": "Ask Nouh about sales, stock and accounting, and propose drafts you approve inside Nouh.",
+  "author": {
+    "name": "Nouh",
+    "url": "https://nouh.ai"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Nouh",
+        "shortDescription": "Your Nouh business data",
+        "longDescription": "Ask Nouh about sales, stock and accounting, and propose drafts you approve inside Nouh.",
+        "developerName": "Nouh",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://nouh.ai",
+        "supportURL": "https://nouh.ai/ar/contact",
+        "privacyPolicyURL": "https://nouh.ai/ar/privacy",
+        "termsOfServiceURL": "https://nouh.ai/ar/terms",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

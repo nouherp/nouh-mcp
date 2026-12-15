@@ -1,0 +1,11 @@
+{
+  "name": "nouh",
+  "version": "1.0.0",
+  "description": "اسأل نوح عن مبيعاتك ومخزونك وحساباتك، واقترح مسودات تعتمدها داخل نوح.",
+  "author": {
+    "name": "Nouh",
+    "url": "https://nouh.ai"
+  },
+  "homepage": "https://nouh.ai",
+  "privacyPolicyUrl": "https://nouh.ai/ar/privacy"
+}

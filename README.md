@@ -1,0 +1,56 @@
+# Nouh plugins · إضافات نوح
+
+Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, purchase order, expense) that **you approve inside Nouh**. Nothing is created until you approve.
+
+اربط مساعدك الذكي بنظام نوح: اسأل عن المبيعات والمخزون والمديونيات والحسابات، واقترح مسودات تعتمدها أنت داخل نوح. لا يُنشأ شيء قبل اعتمادك.
+
+- Server: `https://api.nouh.ai/mcp` (MCP over HTTP, OAuth 2.1). Requires a Nouh account with MCP enabled for your company.
+- Access: read data with **your own permissions**; every write is a proposal you approve in Nouh. You can revoke the connection any time from Nouh → Settings → Connected apps.
+- Privacy: https://nouh.ai/ar/privacy · Support: https://nouh.ai/ar/contact
+
+## Install
+
+### Claude (app and web) — Cowork, Chat
+Customize → Plugins → Add marketplace → `meshsuh/nouh-plugins` → install **nouh** → Connect.
+
+### Claude Code
+```bash
+claude plugin marketplace add meshsuh/nouh-plugins
+claude plugin install nouh@nouh
+```
+Then run `/mcp`, choose `nouh`, and authenticate.
+
+### Cursor
+One-click server only: `cursor://anysphere.cursor-deeplink/mcp/install?name=nouh&config=eyJ1cmwiOiJodHRwczovL2FwaS5ub3VoLmFpL21jcCJ9`
+
+Full plugin (skills + server): copy `plugin.json`, `mcp.json`, `skills/` and `assets/` into `~/.cursor/plugins/local/nouh/`, then run **Developer: Reload Window**.
+
+### VS Code
+`vscode:mcp/install?%7B%22name%22%3A%22nouh%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.nouh.ai%2Fmcp%22%7D`
+
+### ChatGPT / Codex
+Plugins → Add custom MCP server → `https://api.nouh.ai/mcp` (availability depends on your plan).
+Local plugin: copy this repo's `plugin.json`, `mcp.json`, `skills/`, `assets/` into `~/.codex/plugins/nouh/` and list it in `~/.agents/plugins/marketplace.json` (see `.agents/plugins/marketplace.json` for the entry; set `source.path` to the folder).
+
+### Gemini CLI
+```bash
+gemini extensions install https://github.com/meshsuh/nouh-plugins
+```
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `morning-brief` | Yesterday and today sales, overdue, low stock |
+| `collections-followup` | Who owes you and how late |
+| `stock-check` | Low-stock items and what to reorder |
+| `month-close` | Pre-close review vs last month |
+| `prepare-quotation` | Quotation draft for approval |
+| `record-expense` | Expense draft for approval |
+| `add-contact` | Customer or supplier draft for approval |
+
+## Status
+
+Each platform listed above is being verified with a real connection; until a platform is marked verified here, treat it as experimental.
+
+Licensed under MIT.
