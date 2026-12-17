@@ -1,6 +1,6 @@
 # Nouh MCP · ربط نوح بالذكاء الاصطناعي
 
-Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, purchase order, expense) that **you approve inside Nouh**. Nothing is created until you approve.
+Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense). By default **nothing is created until you approve it inside Nouh**. If you choose “saves drafts directly” for a connection, sales invoice drafts are saved at once; a draft is never posted and does not touch stock or accounting. Already connected? Disconnect and connect again to get new tools.
 
 اربط مساعدك الذكي بنظام نوح: اسأل عن المبيعات والمخزون والمديونيات والحسابات، واقترح مسودات تعتمدها أنت داخل نوح. لا يُنشأ شيء قبل اعتمادك.
 
@@ -47,6 +47,7 @@ gemini extensions install https://github.com/nouherp/nouh-mcp
 | `month-close` | Pre-close review vs last month |
 | `prepare-quotation` | Quotation draft for approval |
 | `record-expense` | Expense draft for approval |
+| `prepare-sales-invoice` | Draft sales invoice (never posted or paid) |
 | `add-contact` | Customer or supplier draft for approval |
 
 ## Status

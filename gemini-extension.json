@@ -1,6 +1,6 @@
 {
   "name": "nouh",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ask Nouh about sales, stock and accounting, and propose drafts you approve inside Nouh.",
   "mcpServers": {
     "nouh": {
