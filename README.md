@@ -1,8 +1,8 @@
 # Nouh MCP · ربط نوح بالذكاء الاصطناعي
 
-Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense). By default **nothing is created until you approve it inside Nouh**. If you choose “saves drafts directly” for a connection, sales invoice drafts are saved at once; a draft is never posted and does not touch stock or accounting. Already connected? Disconnect and connect again to get new tools.
+Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense), or ask to confirm an invoice, record a payment received, accept or convert a quotation, and approve an expense or purchase order. By default **nothing is created until you approve it inside Nouh**. If you choose “saves drafts directly” for a connection, sales invoice drafts are saved at once; a draft is never posted and does not touch stock or accounting. Confirmations, payments and approvals **always** need your approval in Nouh. Already connected? Disconnect and connect again to get new tools.
 
-اربط مساعدك الذكي بنظام نوح: اسأل عن المبيعات والمخزون والمديونيات والحسابات، واقترح مسودات تعتمدها أنت داخل نوح. لا يُنشأ شيء قبل اعتمادك.
+اربط مساعدك الذكي بنظام نوح: اسأل عن المبيعات والمخزون والمديونيات والحسابات، واقترح مسودات، أو اطلب تأكيد فاتورة وتسجيل تحصيل واعتماد مصروف أو أمر شراء أو عرض سعر، وتعتمدها أنت داخل نوح. لا يُنشأ شيء قبل اعتمادك.
 
 - Server: `https://api.nouh.ai/mcp` (MCP over HTTP, OAuth 2.1). Requires a Nouh account with MCP enabled for your company.
 - Access: read data with **your own permissions**; every write is a proposal you approve in Nouh. You can revoke the connection any time from Nouh → Settings → Connected apps.
@@ -48,6 +48,7 @@ gemini extensions install https://github.com/nouherp/nouh-mcp
 | `prepare-quotation` | Quotation draft for approval |
 | `record-expense` | Expense draft for approval |
 | `prepare-sales-invoice` | Draft sales invoice (never posted or paid) |
+| `request-approval` | Confirm an invoice, record a payment, approve a quotation, expense or purchase order, after your approval in Nouh |
 | `add-contact` | Customer or supplier draft for approval |
 
 ## Status
