@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nouh",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Ask Nouh about sales, stock and accounting, and propose drafts you approve inside Nouh.",
   "author": {
     "name": "Nouh",
