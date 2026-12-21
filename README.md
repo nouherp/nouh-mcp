@@ -1,12 +1,10 @@
-# Nouh MCP · ربط نوح بالذكاء الاصطناعي
+# Nouh MCP
 
-Connect your AI assistant to [Nouh](https://nouh.ai) (نوح), the Arabic ERP. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense), or ask to confirm an invoice, record a payment received, accept or convert a quotation, and approve an expense or purchase order. By default **nothing is created until you approve it inside Nouh**. If you choose “saves drafts directly” for a connection, sales invoice drafts are saved at once; a draft is never posted and does not touch stock or accounting. Confirmations, payments and approvals **always** need your approval in Nouh. Already connected? Disconnect and connect again to get new tools.
-
-اربط مساعدك الذكي بنظام نوح: اسأل عن المبيعات والمخزون والمديونيات والحسابات، واقترح مسودات، أو اطلب تأكيد فاتورة وتسجيل تحصيل واعتماد مصروف أو أمر شراء أو عرض سعر، وتعتمدها أنت داخل نوح. لا يُنشأ شيء قبل اعتمادك.
+Connect your AI assistant to [Nouh](https://nouh.ai), the ERP for companies in Saudi Arabia, in Arabic and English. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense), or ask to confirm an invoice, record a payment received, accept or convert a quotation, and approve an expense or purchase order. By default **nothing is created until you approve it inside Nouh**. If you choose “saves drafts directly” for a connection, sales invoice drafts are saved at once; a draft is never posted and does not touch stock or accounting. Confirmations, payments and approvals **always** need your approval in Nouh. Already connected? Disconnect and connect again to get new tools.
 
 - Server: `https://api.nouh.ai/mcp` (MCP over HTTP, OAuth 2.1). Requires a Nouh account with MCP enabled for your company.
 - Access: read data with **your own permissions**; every write is a proposal you approve in Nouh. You can revoke the connection any time from Nouh → Settings → Connected apps.
-- Privacy: https://nouh.ai/ar/privacy · Support: https://nouh.ai/ar/contact
+- Privacy: https://nouh.ai/en/privacy · Support: https://nouh.ai/en/contact
 
 ## Install
 
@@ -48,12 +46,43 @@ gemini extensions install https://github.com/nouherp/nouh-mcp
 | `prepare-quotation` | Quotation draft for approval |
 | `record-expense` | Expense draft for approval |
 | `prepare-sales-invoice` | Draft sales invoice (never posted or paid) |
-| `request-approval` | Confirm an invoice, record a payment, approve a quotation, expense or purchase order, after your approval in Nouh |
+| `request-approval` | Confirm an invoice, record a payment, approve documents, stock, treasury or leave requests, or email an invoice, after your approval in Nouh |
 | `add-contact` | Customer or supplier draft for approval |
+
+## Try it
+
+1. “How much did we sell this month, compared with last month?”
+2. “Which customers are late in paying, and by how much?”
+3. “Prepare a draft sales invoice for customer Mohammed: 3 of product X.”
+4. “Send a request to confirm that invoice.” Then open Nouh and approve or reject it.
+
+## What it can and cannot do
+
+- **Reads** sales, customers, stock, purchases, accounting, reports, employees and store data, limited to what your own Nouh role allows.
+- **Asks**: confirming, approving and recording actions create a request. A person reviews it inside Nouh; it expires after 72 hours if nobody approves it.
+- **Does not move money.** Recording a payment or approving a treasury operation posts an accounting entry in Nouh. No bank transfer is made.
+- **Email:** after approval, an invoice goes only to the address already saved on that customer. The assistant cannot choose the address.
+- **Write mode per connection:** read only, everything needs approval, or sales drafts saved directly.
+
+## Data
+
+The plugin contains text instructions (skills) and one remote server address. It runs no code on your computer and talks only to `api.nouh.ai`. Your assistant sends the tool request to Nouh, and Nouh returns the records needed to answer, which can include customer and employee data. Nouh does not ask for your conversation. Nouh keeps the connection log and approval requests with your company records. Details: https://nouh.ai/en/privacy
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| Sign-in is refused | MCP must be enabled for your company, in Nouh → Settings → Connected apps. Your account must not be limited to a single branch. |
+| A tool is missing | Check your Nouh role and the connection's write mode. For tools added after you connected, disconnect and connect again. |
+| “Too many pending requests” | Approve or reject the waiting requests in Nouh. The limit is 25 pending and 200 a day per connection. |
+| Writes stopped working | After 10 rejected requests in a row the connection returns to read only. Change it in Connected apps. |
+| Remove access | Nouh → Settings → Connected apps → revoke. |
+
+Help or a security report: https://nouh.ai/en/contact
 
 ## Status
 
-Each platform listed above is being verified with a real connection; until a platform is marked verified here, treat it as experimental.
+Verified with a real connection: Claude Code. The other apps above follow the same standard, but treat them as experimental until they are listed here.
 
 Each Nouh plugin lives in its own repository under https://github.com/nouherp. This one is the MCP connector.
 

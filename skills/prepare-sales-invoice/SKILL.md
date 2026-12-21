@@ -1,12 +1,12 @@
 ---
 name: prepare-sales-invoice
-description: "تجهيز فاتورة بيع كمسودة في نوح. استعملها عند طلب فاتورة لعميل موجود. المسودة لا تُرحَّل ولا تؤثر على المخزون أو القيود."
+description: "Prepare a draft sales invoice in Nouh. Use when the user asks for an invoice for an existing customer. A draft is not posted and does not affect stock or accounting."
 ---
 
-1. ابحث عن العميل والأصناف بأدوات البحث وخذ معرفاتها. لا تنشئ عميلًا ضمنيًا.
-2. استدعِ sales_options لمعرفات نوع البيع وطريقة الدفع والمستودع، واسأل المستخدم إن كان فيها أكثر من خيار مناسب.
-3. أكد البنود والكميات مع المستخدم. الكميات والأسعار نصوص عشرية مثل "12" أو "45.50"، وإن لم يذكر المستخدم سعرًا فاترك unit_price ليأخذ سعر الصنف.
-4. استدعِ sales_invoice_create_draft مرة واحدة بمفتاح طلب ثابت. إن كان وضع الاتصال «يحفظ المسودات مباشرة» ستُحفظ المسودة فورًا وتُعاد لك بياناتها، وإلا فستبقى طلبًا ينتظر موافقة المستخدم في نوح. أعطه رابط المراجعة أو الفاتورة.
-5. التأكيد وتسجيل التحصيل طلبان منفصلان يعتمدهما المستخدم (مهارة request-approval). الإرسال للعميل من نوح. لو أراد التراجع عن مسودة فليحذفها من شاشة المبيعات في نوح.
+1. Find the customer and the items with the search tools and take their ids. Do not create a customer implicitly.
+2. Call sales_options for the sale type, payment method and warehouse ids. Ask the user if more than one option fits.
+3. Confirm the lines and quantities with the user. Quantities and prices are decimal strings such as "12" or "45.50". If the user gave no price, leave unit_price out so the item's own price is used.
+4. Call sales_invoice_create_draft once with a stable request key. If the connection saves drafts directly, the draft is saved at once and returned to you. Otherwise it waits for the user's approval in Nouh. Give the user the review link or the invoice link.
+5. Confirming the invoice and recording a payment are separate requests the user approves (see the request-approval skill). To discard a draft, the user deletes it from the Sales screen in Nouh.
 
-قواعد ثابتة: استعمل أدوات نوح فقط، واذكر الأرقام والتواريخ كما تعيدها، ولا تقدّر رقمًا غير موجود. إن نقصت صلاحية فقل أي صلاحية تلزم. الردود بلغة المستخدم.
+Rules: use Nouh tools only. Give figures and dates exactly as the tools return them, and never estimate a missing figure. If a permission is missing, say which one is needed. Reply in the user's language.

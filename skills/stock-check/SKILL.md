@@ -1,10 +1,10 @@
 ---
 name: stock-check
-description: "جرد المخزون المنخفض من نوح واقتراح ما يُطلب. استعملها عند السؤال عن النواقص."
+description: "Check low stock in Nouh and suggest what to reorder. Use when the user asks about shortages or low stock."
 ---
 
-1. اجلب الأصناف تحت حد الطلب بكمياتها ومستودعاتها.
-2. رتبها بالأكثر إلحاحًا.
-3. إن طلب المستخدم، اقترح أمر شراء مسودة يعتمده داخل نوح.
+1. Get the items below their reorder level, with quantities and warehouses.
+2. Order them by urgency.
+3. If the user asks, propose a draft purchase order, which they approve inside Nouh.
 
-قواعد ثابتة: استعمل أدوات نوح فقط، واذكر الأرقام والتواريخ كما تعيدها، ولا تقدّر رقمًا غير موجود. إن نقصت صلاحية فقل أي صلاحية تلزم. الردود بلغة المستخدم.
+Rules: use Nouh tools only. Give figures and dates exactly as the tools return them, and never estimate a missing figure. If a permission is missing, say which one is needed. Reply in the user's language.

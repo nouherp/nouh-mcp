@@ -1,14 +1,27 @@
 ---
 name: request-approval
-description: "تأكيد فاتورة أو تسجيل تحصيل أو اعتماد مصروف أو أمر شراء أو عرض سعر أو تسوية مخزون أو عملية خزينة، أو تسجيل استلام أمر شراء، اعتماد إجازة، تغيير إتاحة منتج، إرسال فاتورة بالبريد، في نوح. استعملها عندما يطلب المستخدم إجراءً يغيّر القيود أو المخزون أو حالة مستند: يُرسل طلب يعتمده داخل نوح، ولا يُنفَّذ قبل ذلك."
+description: "Request an action in Nouh that a person approves there: confirm an invoice, record a payment received, approve an expense, purchase order, quotation, stock adjustment, treasury operation or leave request, record receipt of a purchase order, change whether a product can be sold, or email an invoice. Use when the user asks for something that changes accounting, stock or a document's status. Nothing is carried out before it is approved inside Nouh."
 ---
 
-1. اقرأ المستند أولًا بأدوات القراءة، وخذ رقمه (record_id) وحالته. لا تخمّن رقمًا.
-2. اختر الأداة: sales_invoice_confirm (تأكيد مسودة فاتورة)، sales_payment_record (تحصيل مبلغ استُلم فعلًا على فاتورة مؤكدة، ومعه payment_method_id من sales_options)، quotation_approve، quotation_convert_to_invoice، expense_approve، purchase_order_approve، purchase_order_receive (تسجيل استلام كل المتبقي على أمر الشراء؛ المخزون والقيد يتحركان لاحقًا عند ترحيل فاتورة المشتريات)، inventory_adjustment_approve (اعتماد مسودة تسوية مخزون)، treasury_operation_approve (اعتماد عملية خزينة وترحيل قيدها)، leave_approve (اعتماد طلب إجازة معلّق)، product_availability_set (إيقاف بيع منتج أو إعادته، مع is_available)، sales_invoice_send_email (إرسال فاتورة مؤكدة بالبريد إلى عنوان العميل المحفوظ؛ لا تستطيع اختيار العنوان، وإن لم يوجد عنوان فأخبره ليضيفه).
-3. قبل الإرسال اذكر للمستخدم المستند والمبلغ وما سيحدث (قيد، مخزون)، وخذ موافقته على الإرسال.
-4. استدعِ الأداة مرة واحدة بمفتاح طلب ثابت، ثم أعطه رابط المراجعة. الإجراء **لم يُنفَّذ** حتى يعتمده داخل نوح.
-5. اسأل عن النتيجة بأداة action_request_get. succeeded = نُفّذ. failed = لم يُنفَّذ، واذكر السبب كما ورد. uncertain = اطلب منه التحقق من المستند ولا تعد الطلب.
+1. Read the document first with the read tools, and take its id (record_id) and status. Never guess an id.
+2. Choose the tool:
+   - `sales_invoice_confirm`: confirm a draft invoice.
+   - `sales_payment_record`: record money already received on a confirmed invoice. Take payment_method_id from sales_options.
+   - `quotation_approve`, `quotation_convert_to_invoice`, `expense_approve`, `purchase_order_approve`.
+   - `purchase_order_receive`: record receipt of everything still outstanding on a purchase order. Stock and the accounting entry move later, when the purchase invoice is posted.
+   - `inventory_adjustment_approve`: approve a draft stock adjustment.
+   - `treasury_operation_approve`: approve a treasury operation and post its accounting entry.
+   - `leave_approve`: approve a pending leave request.
+   - `product_availability_set`: stop or resume selling a product, with is_available.
+   - `sales_invoice_send_email`: email a confirmed invoice to the address saved on the customer. The address cannot be chosen here. If there is none, tell the user to add it.
+3. Before sending the request, tell the user the document, the amount and what will happen (accounting entry, stock), and get their agreement.
+4. Call the tool once with a stable request key, then give the user the review link. The action is **not done** until it is approved inside Nouh.
+5. Check the result with action_request_get. succeeded = done. failed = not done; give the reason as returned. uncertain = ask the user to check the document, and do not repeat the request.
 
-إن كان تاريخ المستند في فترة محاسبية مقفلة فسيُرفض الطلب برسالة تذكر ذلك: أخبر المستخدم أن المحاسب يعيد فتح الفترة أو يغيّر التاريخ، ولا تحاول التحايل. وللاتصال حدّان: 25 طلبًا معلّقًا بانتظار المراجعة، و200 طلب في اليوم، فلا تُغرق المراجع بطلبات. وإن رُفضت عشرة طلبات متتالية يعود الاتصال تلقائيًا إلى «قراءة فقط» حتى يعيده المالك.
+If the document's date is in a closed accounting period, the request is refused with a message that says so. Tell the user that the accountant can reopen the period or change the date, and do not look for a way around it.
 
-قواعد ثابتة: التحصيل تسجيل لمبلغ وصل، لا سحب من البنك. لا استرجاع أموال ولا إلغاء ولا حذف. استعمل أدوات نوح فقط، واذكر الأرقام كما تعيدها. الردود بلغة المستخدم.
+Limits for each connection: 25 requests waiting for review and 200 a day. After ten rejected requests in a row, the connection returns to read only until the owner changes it back.
+
+Recording a payment registers money that has arrived; it does not take money from a bank. This skill does not refund, cancel or delete.
+
+Rules: use Nouh tools only. Give figures and dates exactly as the tools return them, and never estimate a missing figure. If a permission is missing, say which one is needed. Reply in the user's language.

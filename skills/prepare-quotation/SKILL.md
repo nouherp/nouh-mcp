@@ -1,10 +1,10 @@
 ---
 name: prepare-quotation
-description: "تجهيز عرض سعر كمسودة في نوح يعتمدها المستخدم. استعملها عند طلب عرض سعر لعميل."
+description: "Prepare a draft quotation in Nouh for the user to approve. Use when the user asks for a quotation or price offer for a customer."
 ---
 
-1. ابحث عن العميل والأصناف وخذ معرفاتها.
-2. أكد البنود والكميات والأسعار مع المستخدم قبل الاقتراح.
-3. اقترح العرض مرة واحدة بمفتاح طلب ثابت، ثم أعط المستخدم رابط المراجعة. العرض لا يُنشأ قبل اعتماده داخل نوح.
+1. Find the customer and the items, and take their ids.
+2. Confirm the lines, quantities and prices with the user before proposing.
+3. Propose the quotation once with a stable request key, then give the user the review link. The quotation is not created until it is approved inside Nouh.
 
-قواعد ثابتة: استعمل أدوات نوح فقط، واذكر الأرقام والتواريخ كما تعيدها، ولا تقدّر رقمًا غير موجود. إن نقصت صلاحية فقل أي صلاحية تلزم. الردود بلغة المستخدم.
+Rules: use Nouh tools only. Give figures and dates exactly as the tools return them, and never estimate a missing figure. If a permission is missing, say which one is needed. Reply in the user's language.

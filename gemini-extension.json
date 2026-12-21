@@ -1,7 +1,7 @@
 {
   "name": "nouh",
-  "version": "1.4.0",
-  "description": "Ask Nouh about sales, stock and accounting, and propose drafts you approve inside Nouh.",
+  "version": "1.5.0",
+  "description": "Ask Nouh about sales, stock and accounting, and prepare documents and requests you approve inside Nouh.",
   "mcpServers": {
     "nouh": {
       "httpUrl": "https://api.nouh.ai/mcp"

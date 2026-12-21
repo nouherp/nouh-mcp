@@ -1,10 +1,10 @@
 ---
 name: month-close
-description: "مراجعة ما قبل إقفال الشهر من نوح: المبيعات والمصروفات ومقارنتها بالشهر السابق."
+description: "Review a month in Nouh before closing it: sales and expenses compared with the previous month."
 ---
 
-1. اجلب مبيعات ومصروفات الشهر والشهر السابق.
-2. وضح أكبر أسباب الفرق من البيانات نفسها.
-3. اذكر ما يحتاج مراجعة محاسبية دون أي قيد أو تعديل.
+1. Get sales and expenses for the month and for the month before.
+2. Explain the largest causes of the difference from the data itself.
+3. List what needs an accountant's review. Do not make any entry or change.
 
-قواعد ثابتة: استعمل أدوات نوح فقط، واذكر الأرقام والتواريخ كما تعيدها، ولا تقدّر رقمًا غير موجود. إن نقصت صلاحية فقل أي صلاحية تلزم. الردود بلغة المستخدم.
+Rules: use Nouh tools only. Give figures and dates exactly as the tools return them, and never estimate a missing figure. If a permission is missing, say which one is needed. Reply in the user's language.

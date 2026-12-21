@@ -1,11 +1,12 @@
 {
   "name": "nouh",
-  "version": "1.4.0",
-  "description": "اسأل نوح عن مبيعاتك ومخزونك وحساباتك، واقترح مسودات تعتمدها داخل نوح.",
+  "version": "1.5.0",
+  "description": "Ask Nouh about sales, stock and accounting, and prepare documents and requests you approve inside Nouh.",
   "author": {
     "name": "Nouh",
     "url": "https://nouh.ai"
   },
+  "license": "MIT",
   "homepage": "https://nouh.ai",
-  "privacyPolicyUrl": "https://nouh.ai/ar/privacy"
+  "privacyPolicyUrl": "https://nouh.ai/en/privacy"
 }
