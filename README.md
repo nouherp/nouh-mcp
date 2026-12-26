@@ -18,10 +18,21 @@ claude plugin install nouh@nouh-mcp
 ```
 Then run `/mcp`, choose `nouh`, and authenticate.
 
-### Cursor
-One-click server only: `cursor://anysphere.cursor-deeplink/mcp/install?name=nouh&config=eyJ1cmwiOiJodHRwczovL2FwaS5ub3VoLmFpL21jcCJ9`
+### Cursor and Grok Build
+Both apps read the same plugin (`.cursor-plugin/plugin.json`, `mcp.json`, `skills/`).
 
-Full plugin (skills + server): copy `plugin.json`, `mcp.json`, `skills/` and `assets/` into `~/.cursor/plugins/local/nouh/`, then run **Developer: Reload Window**.
+Server only: add this to `~/.cursor/mcp.json`, then connect and sign in to Nouh.
+```json
+{ "mcpServers": { "nouh": { "url": "https://api.nouh.ai/mcp" } } }
+```
+
+Full plugin (skills + server): clone this repository into `~/.cursor/plugins/local/nouh`, then run **Developer: Reload Window**.
+```bash
+git clone https://github.com/nouherp/nouh-mcp ~/.cursor/plugins/local/nouh
+```
+
+### Grok (web and apps)
+Open grok.com/connectors → New Connector → Custom → `https://api.nouh.ai/mcp` → sign in to Nouh. On a Business or Enterprise team, an admin adds the connector first.
 
 ### VS Code
 `vscode:mcp/install?%7B%22name%22%3A%22nouh%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.nouh.ai%2Fmcp%22%7D`
