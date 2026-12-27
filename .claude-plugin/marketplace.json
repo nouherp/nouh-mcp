@@ -1,6 +1,6 @@
 {
   "name": "nouh-mcp",
-  "description": "Ask Nouh about sales, stock and accounting, and prepare documents and requests you approve inside Nouh.",
+  "description": "Ask Nouh about sales, stock and accounting, and prepare documents and carry out actions with the approval you choose.",
   "owner": {
     "name": "Nouh"
   },
@@ -8,7 +8,7 @@
     {
       "name": "nouh",
       "source": "./",
-      "description": "Ask Nouh about sales, stock and accounting, and prepare documents and requests you approve inside Nouh."
+      "description": "Ask Nouh about sales, stock and accounting, and prepare documents and carry out actions with the approval you choose."
     }
   ]
 }

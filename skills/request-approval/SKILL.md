@@ -1,6 +1,6 @@
 ---
 name: request-approval
-description: "Request an action in Nouh that a person approves there: confirm an invoice, record a payment received, approve an expense, purchase order, quotation, stock adjustment, treasury operation or leave request, record receipt of a purchase order, change whether a product can be sold, or email an invoice. Use when the user asks for something that changes accounting, stock or a document's status. Nothing is carried out before it is approved inside Nouh."
+description: "Carry out an action in Nouh, with the approval the user's settings require: confirm an invoice, record a payment received, approve an expense, purchase order, quotation, stock adjustment, treasury operation or leave request, record receipt of a purchase order, change whether a product can be sold, or email an invoice. Use when the user asks for something that changes accounting, stock or a document's status. It waits for approval inside Nouh unless the user let the assistant act directly in that area."
 ---
 
 1. Read the document first with the read tools, and take its id (record_id) and status. Never guess an id.
@@ -15,12 +15,12 @@ description: "Request an action in Nouh that a person approves there: confirm an
    - `product_availability_set`: stop or resume selling a product, with is_available.
    - `sales_invoice_send_email`: email a confirmed invoice to the address saved on the customer. The address cannot be chosen here. If there is none, tell the user to add it.
 3. Before sending the request, tell the user the document, the amount and what will happen (accounting entry, stock), and get their agreement.
-4. Call the tool once with a stable request key, then give the user the review link. The action is **not done** until it is approved inside Nouh.
-5. Check the result with action_request_get. succeeded = done. failed = not done; give the reason as returned. uncertain = ask the user to check the document, and do not repeat the request.
+4. Call the tool once with a stable request key, and read the status in the reply. pending_approval = **not done**: give the user the review link. succeeded = done; the user allowed direct action in that area.
+5. Check a waiting request with action_request_get. succeeded = done. failed = not done; give the reason as returned. uncertain = ask the user to check the document, and do not repeat the request.
 
 If the document's date is in a closed accounting period, the request is refused with a message that says so. Tell the user that the accountant can reopen the period or change the date, and do not look for a way around it.
 
-Limits for each connection: 25 requests waiting for review and 200 a day. After ten rejected requests in a row, the connection returns to read only until the owner changes it back.
+Limits for each connection: 25 requests waiting for review and 200 a day. After ten rejected requests in a row, the connection returns to read only until its permissions are saved again in Connected apps.
 
 Recording a payment registers money that has arrived; it does not take money from a bank. This skill does not refund, cancel or delete.
 

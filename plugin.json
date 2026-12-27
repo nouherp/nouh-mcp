@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nouh",
-  "version": "1.5.0",
-  "description": "Ask Nouh about sales, stock and accounting, and prepare documents and requests you approve inside Nouh.",
+  "version": "1.6.0",
+  "description": "Ask Nouh about sales, stock and accounting, and prepare documents and carry out actions with the approval you choose.",
   "author": {
     "name": "Nouh",
     "url": "https://nouh.ai"
@@ -12,7 +12,7 @@
       "interface": {
         "displayName": "Nouh",
         "shortDescription": "Your Nouh business data",
-        "longDescription": "Ask Nouh about sales, stock and accounting, and prepare documents and requests you approve inside Nouh.",
+        "longDescription": "Ask Nouh about sales, stock and accounting, and prepare documents and carry out actions with the approval you choose.",
         "developerName": "Nouh",
         "category": "Productivity",
         "capabilities": [],

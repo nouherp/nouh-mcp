@@ -1,9 +1,9 @@
 # Nouh MCP
 
-Connect your AI assistant to [Nouh](https://nouh.ai), the ERP for companies in Saudi Arabia, in Arabic and English. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense), or ask to confirm an invoice, record a payment received, accept or convert a quotation, and approve an expense or purchase order. By default **nothing is created until you approve it inside Nouh**. If you choose “saves drafts directly” for a connection, sales invoice drafts are saved at once; a draft is never posted and does not touch stock or accounting. Confirmations, payments and approvals **always** need your approval in Nouh. Already connected? Disconnect and connect again to get new tools.
+Connect your AI assistant to [Nouh](https://nouh.ai), the ERP for companies in Saudi Arabia, in Arabic and English. Ask about sales, stock, receivables and accounting, and propose drafts (customer, supplier, quotation, sales invoice, purchase order, expense), or ask to confirm an invoice, record a payment received, accept or convert a quotation, and approve an expense or purchase order. **You decide, area by area, what the assistant may do**, up to what your own Nouh role allows: read only, write with your approval, save drafts directly, or act directly. A new connection only reads until you choose more.
 
 - Server: `https://api.nouh.ai/mcp` (MCP over HTTP, OAuth 2.1). Requires a Nouh account with MCP enabled for your company.
-- Access: read data with **your own permissions**; every write is a proposal you approve in Nouh. You can revoke the connection any time from Nouh → Settings → Connected apps.
+- Access: read data with **your own permissions**; writing follows the level you chose for that area. You can change it or revoke the connection any time from Nouh → Settings → Connected apps.
 - Privacy: https://nouh.ai/en/privacy · Support: https://nouh.ai/en/contact
 
 ## Install
@@ -65,15 +65,15 @@ gemini extensions install https://github.com/nouherp/nouh-mcp
 1. “How much did we sell this month, compared with last month?”
 2. “Which customers are late in paying, and by how much?”
 3. “Prepare a draft sales invoice for customer Mohammed: 3 of product X.”
-4. “Send a request to confirm that invoice.” Then open Nouh and approve or reject it.
+4. “Send a request to confirm that invoice.” Then approve or reject it in Nouh, unless you let the assistant act directly in sales.
 
 ## What it can and cannot do
 
 - **Reads** sales, customers, stock, purchases, accounting, reports, employees and store data, limited to what your own Nouh role allows.
-- **Asks**: confirming, approving and recording actions create a request. A person reviews it inside Nouh; it expires after 72 hours if nobody approves it.
-- **Does not move money.** Recording a payment or approving a treasury operation posts an accounting entry in Nouh. No bank transfer is made.
-- **Email:** after approval, an invoice goes only to the address already saved on that customer. The assistant cannot choose the address.
-- **Write mode per connection:** read only, everything needs approval, or sales drafts saved directly.
+- **Writes** at the level you chose for each area. “Writes with my approval”: every write is a request a person reviews inside Nouh, and it expires after 72 hours if nobody approves it. “Saves drafts directly”: drafts and new records are saved at once, everything else waits. “Acts directly”: actions run at once with your role; what needs an approver in your company still waits for one.
+- **Bank and card money.** Recording a payment or approving a treasury operation posts an accounting entry in Nouh; no bank transfer is made. A refund to a customer’s card always waits for a person’s approval in Nouh, at every level.
+- **Email:** an invoice goes only to the address already saved on that customer. The assistant cannot choose the address.
+- **Change it any time** in Nouh → Settings → Connected apps. It applies from the next request, without reconnecting.
 
 ## Data
 
@@ -84,9 +84,9 @@ The plugin contains text instructions (skills) and one remote server address. It
 | Problem | What to do |
 |---|---|
 | Sign-in is refused | MCP must be enabled for your company, in Nouh → Settings → Connected apps. Your account must not be limited to a single branch. |
-| A tool is missing | Check your Nouh role and the connection's write mode. For tools added after you connected, disconnect and connect again. |
+| A tool is missing | Check your Nouh role and the level of that area in Connected apps. If you just changed it, reopen your assistant so it reads the list again. |
 | “Too many pending requests” | Approve or reject the waiting requests in Nouh. The limit is 25 pending and 200 a day per connection. |
-| Writes stopped working | After 10 rejected requests in a row the connection returns to read only. Change it in Connected apps. |
+| Writes stopped working | After 10 rejected requests in a row the connection returns to read only. Save its permissions again in Connected apps. |
 | Remove access | Nouh → Settings → Connected apps → revoke. |
 
 Help or a security report: https://nouh.ai/en/contact
